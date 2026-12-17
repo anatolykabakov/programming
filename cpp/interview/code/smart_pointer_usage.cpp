@@ -106,9 +106,6 @@ int main()
     std::unique_ptr<Foo> f = std::make_unique<Bar2>();
   }  // Bar2 не вызывается -- утечка!!
 
-  auto fclose_del = [](FILE* f) {
-    if (f)
-      fclose(f);
-  };
+  auto fclose_del = [](FILE* f) { if (f) fclose(f); };
   std::unique_ptr<FILE, decltype(fclose_del)> uf(fopen("a.txt", "r"), fclose_del);
 }

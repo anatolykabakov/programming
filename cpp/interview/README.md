@@ -15,8 +15,8 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic <file>.cpp -o <file> && ./<file>
 
 | Уровень | Кого закрывает | Где в репо | Критерий «готов» |
 |---------|----------------|------------|------------------|
-| **Foundation** | Junior → Middle | `basics/` | пишешь vector/map/class без подглядывания |
-| **Middle+** | Middle → Middle+ | `basics/` + `multithreading/` + `exception_safety/` + `questions/` | объясняешь move, UB, deadlock, exception safety |
+| **Foundation** | Junior → Middle | `code/` | пишешь vector/map/class без подглядывания |
+| **Middle+** | Middle → Middle+ | `plan/` + `code/` + `../multithreading/` + `exception_safety/` + `questions/` | объясняешь move, UB, deadlock, exception safety |
 | **Senior** | Middle+ → Senior | `questions/` + `software_design/` + `profiling/` + production code | проектируешь API, выбираешь trade-offs, debugging под нагрузкой |
 
 > **Foundation — prerequisite.** Без него Middle+ не держится. Ниже — полный трек с акцентом на Middle+ / Senior.
@@ -77,35 +77,37 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic <file>.cpp -o <file> && ./<file>
 
 ---
 
-# Level 1 — Foundation (`basics/`)
+# Основы — `code/` (набирать руками)
 
-> Пройти первым. ~2 недели. Без этого Middle+ не начинать.
+> Цель раздела — не «выучить», а **набирать код руками**: при постоянной работе с ИИ
+> мелкая моторика синтаксиса уходит первой. Раз в несколько дней — переписать один
+> файл заново с нуля, не глядя в старый, и сверить.
 
-**Прогресс:** `vars` ✅ (~) · `loops` ✅ · `if_statements` ✅ (~) · `functions` ✅ (~) · `pointers` ✅ · `arrays` ✅ · `strings` ✅ · `classes` ✅ · `inheritance` ✅ · **`move_semantics` / `smart_pointers` ⬜ следующий** (9/19 foundation)
-
-## Структура файлов
+## Файлы
 
 | Файл | Статус | Что отработать |
 |------|--------|----------------|
-| `vars.cpp` | ✅ **пройден** (~) | типы, `const`, `auto`, `constexpr`, `static`, linkage |
-| `loops.cpp` | ✅ **пройден** | range-for, `while`, `vector`, `const` |
-| `functions.cpp` | ✅ **пройден** (~) | перегрузка, templates, lambda, `std::function` |
-| `if_statements.cpp` | ✅ **пройден** (~) | `if/else`, `&& \|\| !`, ternary, `switch` |
-| `pointers.cpp` | ✅ **пройден** | указатели, ссылки, `nullptr`, const-проекции |
-| `arrays.cpp` | ✅ **пройден** | `vector`, `array`, sort, 2D |
-| `strings.cpp` | ✅ **пройден** | `string`, `string_view`, parse/format |
-| `classes.cpp` | ✅ **пройден** | class/struct, ctor/dtor, const methods |
-| `inheritance.cpp` | ✅ **пройден** | virtual, override, Rule of 3/5/0 |
-| `move_semantics.cpp` | ⬜ **следующий** (файл пустой) | move, forward, value categories |
-| `smart_pointers.cpp` | ⬜ создать | unique/shared/weak, RAII |
-| `hashmap.cpp` | ⬜ создать | `unordered_map`, `map` |
-| `hashset.cpp` | ⬜ создать | `unordered_set`, dedup |
-| `tuples.cpp` | ⬜ создать | `pair`, `tuple`, structured bindings |
-| `queues.cpp` | ⬜ создать | queue, deque, stack |
-| `heaps.cpp` | ⬜ создать | `priority_queue`, min/max heap |
-| `iterators.cpp` | ⬜ создать | begin/end, invalidation |
-| `stl_algorithms.cpp` | ⬜ создать | find, sort, lower_bound, transform |
-| `math.cpp` | ⬜ создать | деление, `%`, `<cmath>`, overflow |
+| `code/vars.cpp` | пройден | типы, `const`, `auto`, `constexpr`, `static`, linkage |
+| `code/loops.cpp` | пройден | range-for, `while`, `vector`, `const` |
+| `code/functions.cpp` | пройден | перегрузка, templates, lambda, `std::function` |
+| `code/if_statements.cpp` | пройден (~) | `!` и `=` vs `==` — добавить ловушки |
+| `code/pointers.cpp` | пройден | указатели, ссылки, `nullptr`, const-проекции |
+| `code/arrays.cpp` | пройден | `vector`, `array`, sort, 2D |
+| `code/strings.cpp` | пройден | `string`, `string_view`, SSO |
+| `code/classes.cpp` | пройден | class/struct, ctor/dtor, const methods |
+| `code/inheritance.cpp` | пройден | virtual, override, Rule of 3/5/0 |
+| `code/move_semantics.cpp` | есть — освежить | move, forward, value categories |
+| `code/smart_pointer.cpp` | есть — освежить | unique/shared/weak, RAII |
+| `code/hashmap.cpp` | есть — освежить | `unordered_map`, `map` |
+| `code/hashset.cpp` | есть — освежить | `unordered_set`, dedup |
+| `code/tuples.cpp` | есть — освежить | `pair`, `tuple`, structured bindings |
+| `code/queue.cpp` | есть — освежить | queue, deque, stack |
+| `code/heap.cpp` | есть — освежить | `priority_queue`, min/max heap |
+| `code/iterators.cpp` | есть — освежить | begin/end, инвалидация |
+| `code/stl_algo.cpp` | есть — освежить | find, sort, lower_bound, transform |
+| `code/math.cpp` | создать | деление, `%`, `<cmath>`, переполнение |
+
+«Есть — освежить» = файл написан летом; переписать заново по памяти и сверить.
 
 ## Foundation — чеклисты по файлам
 
@@ -187,244 +189,52 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic <file>.cpp -o <file> && ./<file>
 
 ---
 
-# Level 2 — Middle+ (`basics/` + смежные каталоги)
+# Маршрут по темам — `plan/` (глубокие разборы)
 
-> ~3–4 недели после Foundation. Фокус: **написать и защитить решение**.
+Каждый файл: короткая теория с замеренными числами → задание по шагам с ожидаемым
+выводом → что прислать в чат на проверку. Эталон формата — `05_exceptions.md`.
 
-## 2.1 Concurrency — `multithreading/`
+| # | Тема | Файл | Статус |
+|---|------|------|--------|
+| 01 | Rule of Five/Zero, copy-and-swap | [plan/01_lifetime.md](plan/01_lifetime.md) | сдано (`code/rule_five_zero.cpp`) |
+| 02 | Move, `noexcept`, forwarding | [plan/02_move.md](plan/02_move.md) | сдано (`code/move_task.cpp`) |
+| 03 | Умные указатели, счётчик, memory_order | [plan/03_smart_pointers.md](plan/03_smart_pointers.md) | сдано 22.09 (`code/smart_pointers.cpp`, MT-тест 8×200000 чист) |
+| 04 | Виртуальность, slicing, CRTP | [plan/04_virtual.md](plan/04_virtual.md) | разобрано в чате, код не сдан |
+| 05 | Исключения: три гарантии | [plan/05_exceptions.md](plan/05_exceptions.md) | в работе (`code/exception_task.cpp`) |
+| 06 | Многопоточность | [plan/06_concurrency.md](plan/06_concurrency.md) | не начато |
+| 07 | STL: инвалидация, хеши, сложности | [plan/07_stl.md](plan/07_stl.md) | не начато — слабейший блок опроса (2/8) |
+| 08 | Ритуал live coding | [plan/08_live_coding.md](plan/08_live_coding.md) | действует всегда |
 
-| Файл | Тема | Middle+ must |
-|------|------|--------------|
-| `thread.cpp` | `std::thread`, join/detach | [ ] |
-| `mutex.cpp` | `lock_guard`, scope lock | [ ] |
-| `unique_lock.cpp` | defer, try, adopt | [ ] |
-| `condition_variable.cpp` | wait/notify, spurious wakeup | [ ] |
-| `deadlock.cpp` | порядок захвата, `std::lock` | [ ] |
-| `race_condition.cpp` | data race, UB | [ ] |
-| `future.cpp` / `promise.cpp` | async tasks | [ ] |
-| `async.cpp` | `std::async` policies | [ ] |
-| `threadpool.cpp` | pool + queue | [ ] |
-| `pubsub.cpp` | pub/sub между потоками | [ ] |
-| `exception.cpp` | exception через thread boundary | [ ] |
+К написанию (по мере надобности): 09 — SOLID и точки расширения (`virtual`/`variant`/CRTP),
+10 — memory model для senior-границы (happens-before, false sharing, ABA), 11 — performance
+(`shared_ptr` vs `unique_ptr` vs raw, профилирование).
 
-**Задания руками (без готового кода):**
-- [ ] Producer-consumer на `condition_variable`
-- [ ] Thread-safe LRU / cache с лимитом
-- [ ] Reader-writer lock (или обосновать почему не нужен)
+Смежные каталоги с материалом: [../questions](../questions) (sfinae, crtp, pimpl),
+[../multithreading](../multithreading), [../exception_safety](../exception_safety),
+[../../dsa/cpp](../../dsa/cpp) (каркасы алгоритмов).
 
-## 2.2 Exception safety — `exception_safety/`
-
-| Файл | Guarantee | Middle+ must |
-|------|-----------|--------------|
-| `simple_vector_v1.cpp` … `v3.cpp` | эволия safe vector | [ ] |
-| `exception_safe_vector.cpp` | strong guarantee | [ ] |
-
-- [ ] basic / strong / noexcept — дать определение и пример нарушения
-- [ ] ctor throws halfway — что с уже выделенной памятью
-- [ ] `noexcept` на move — зачем для `vector::push_back`
-
-## 2.3 Interview drills — `questions/`
-
-Прогон **всех** файлов; для Middle+ критичны:
-
-| Файл | Тема |
-|------|------|
-| `myunique_ptr.cpp` | свой smart pointer |
-| `myshared_ptr.cpp` | control block, ref count |
-| `circle_ref_shared_ptr.cpp` | weak_ptr |
-| `move_forward.cpp`, `perfect_forward.cpp` | forwarding |
-| `sfinae.cpp`, `variadic_templates.cpp` | templates |
-| `crtp.cpp` | static polymorphism |
-| `pimpl.cpp` | compilation firewall |
-| `vtable.cpp`, `virtual_dctor.cpp` | polymorphism |
-| `pure_virtual_function_call.cpp` | ctor/dtor + virtual |
-| `const.cpp` | const correctness |
-| `bind.cpp`, `lambdas.cpp` | callable |
-| `unordered_set_requirements.cpp` | hashable key |
-| `intrusive_container.cpp` | intrusive list (Senior border) |
-| `sber_devices_multitreading.cpp` | combined task |
-
-## 2.4 Design — `software_design/`
-
-| Каталог | Тема | Middle+ must |
-|---------|------|--------------|
-| `solid/` | S/O/L/I/D — bad vs good | [ ] каждый принцип на примере |
-| `ood/` | connect_four, blackjack, bank | [ ] моделирование домена |
-| `clean_arch/` | слои, DI, Conan+CMake | [ ] собрать и объяснить границы |
-| `pubsub.cpp`, `ste.h` | Observer / pub-sub | [ ] |
-
-## 2.5 Language depth — `cpp11/` `cpp14/` `cpp17/`
-
-- [ ] move, lambda, `auto`, smart pointers (cpp11)
-- [ ] generic lambdas, `make_unique` (cpp14)
-- [ ] `string_view`, `optional`, structured bindings, `if constexpr` (cpp17)
-
----
-
-# Level 3 — Senior
-
-> После Middle+. Не новые синтаксические трюки, а **инженерные решения**.
-
-## 3.1 Memory model & lock-free (теория + код)
-
-- [ ] happens-before, synchronizes-with
-- [ ] `memory_order_acquire/release/relaxed` — когда что
-- [ ] почему `mutex` часто лучше naive lock-free
-- [ ] false sharing, cache line (~64 bytes)
-- [ ] ABA problem (обзор)
-
-**Практика:** перечитать `multithreading/race_condition.cpp`, прогнать с TSan:
-```bash
-g++ -std=c++17 -fsanitize=thread -g race_condition.cpp -o race && ./race
-```
-
-## 3.2 Performance & observability
-
-| Каталог | Тема |
-|---------|------|
-| `profiling/` | perf, flamegraph mindset |
-| `gbenchmark/` | microbenchmark pitfalls |
-| `bloaty/` | binary size, sections |
-| `exception_handler/` | backtrace, core dump, post-mortem |
-
-Senior checklist:
-- [ ] найти лишние копии через profiler, не «на глаз»
-- [ ] объяснить cost `shared_ptr` vs `unique_ptr` vs raw + RAII
-- [ ] SOA vs AOS для hot loop
-- [ ] когда `reserve`/`shrink_to_fit`/`small vector optimization`
-
-## 3.3 API & architecture
-
-- [ ] спроектировать thread-safe logger / metrics sink
-- [ ] versioning публичного API (additive vs breaking)
-- [ ] PIMPL vs interface class — compile time vs runtime
-- [ ] error handling: exceptions vs `expected`/`Status` (embedded)
-- [ ] dependency injection без framework-мagic
-
-**Референс в репо:** `software_design/clean_arch/`, prod nodes (`adcu_soc_sw/`, `BLIS/`).
-
-## 3.4 Production & embedded (ваш контекст)
-
-- [ ] real-time: no unbounded alloc in hot path
-- [ ] Conan package graph, transitive deps
-- [ ] static analysis pipeline (`static_analysis/`)
-- [ ] MISRA-мышление: init before use, no implicit narrowing
-- [ ] message nodes: latency, queue depth, backpressure
-
-## 3.5 Senior «на доске»
-
-Уметь за 20–30 мин:
-- [ ] спроектировать message bus между N nodes
-- [ ] code review: найти UAF, data race, exception leak, slicing
-- [ ] выбрать container под access pattern (read-heavy / insert-heavy)
-- [ ] обосновать `virtual` vs std::variant vs CRTP для extension point
-
----
-
-## Сводный план по неделям
-
-| Нед | Уровень | Фокус |
-|-----|---------|-------|
-| 1–2 | Foundation | `basics/` — vars … stl_algorithms |
-| 3 | Middle+ | move, smart ptrs, inheritance + `questions/myunique_ptr`, `move_forward` |
-| 4 | Middle+ | `multithreading/` целиком + producer-consumer руками |
-| 5 | Middle+ | `exception_safety/` + `questions/sfinae`, `crtp`, `pimpl` |
-| 6 | Middle+ | `software_design/solid/` + `clean_arch/` build |
-| 7 | Senior | memory model, TSan, `race_condition`, atomics theory |
-| 8 | Senior | `profiling/`, `exception_handler/`, performance trade-offs |
-| 9 | Senior | system design drills + разбор prod code (`BLIS/`, nodes) |
-| 10 | Review | `questions/` без IDE + 2 live-coding задачи |
-
----
-
-## Must know — сжатая шпаргалка
-
-### Middle+ (8 пунктов)
-1. Pointer / ref / `const&` / value — когда что в API
-2. Rule of Five, virtual dtor, slicing
-3. Move + forward + copy elision
-4. `unique_ptr` vs `shared_ptr` + cycles
-5. Iterator invalidation, complexity STL
-6. Mutex + condvar + deadlock prevention
-7. Exception safety guarantees
-8. SFINAE / variadic / lambda — прочитать и дописать
-
-### Senior (+8 пунктов)
-1. Memory model: acquire/release, data race definition
-2. Lock-free vs mutex — trade-offs
-3. Cache locality, false sharing
-4. API lifetime (`string_view`, dangling)
-5. PIMPL, compilation firewall, ABI
-6. Profiling-driven optimization
-7. Post-mortem: core, backtrace, sanitizers
-8. Subsystem design: boundaries, errors, testing strategy
-
----
-
-## Быстрые команды
+# Сборка
 
 ```bash
-# один файл basics
-g++ -std=c++17 -Wall -Wextra -Wpedantic vars.cpp -o vars && ./vars
+# всё, кроме потоков:
+g++ -std=c++17 -g -Wall -Wextra -Wshadow -fsanitize=address,undefined f.cpp -o t && ./t
 
-# все пройденные basics
-for f in vars loops functions if_statements pointers arrays strings classes inheritance; do
-  g++ -std=c++17 -Wall -Wextra -Wpedantic ${f}.cpp -o ${f} && ./${f}
-done
+# потоки — вторым прогоном:
+g++ -std=c++17 -g -pthread -fsanitize=thread f.cpp -o t_tsan
+setarch $(uname -m) -R ./t_tsan     # setarch из-за ASLR на этом ядре
 
-# Thread Sanitizer (Middle+/Senior)
-g++ -std=c++17 -g -fsanitize=thread multithreading/race_condition.cpp -o race && ./race
-
-# Address Sanitizer
-g++ -std=c++17 -g -fsanitize=address -fno-omit-frame-pointer file.cpp -o app && ./app
+# ловля UB итераторов в отладке:
+g++ -std=c++17 -D_GLIBCXX_DEBUG f.cpp -o t
 ```
 
----
-
-## Шаблон нового файла
-
-```cpp
-#include <iostream>
-
-int main() {
-    // пример 1
-    std::cout << 42 << std::endl;  // 42
-
-    // Middle+: объясни вслух — почему безопасно / где UB
-    // Senior: какой trade-off у этого решения
-
-    return 0;
-}
-```
-
----
-
-## Связь с остальным репо
-
-| Путь | Уровень |
-|------|---------|
-| `programming/cpp/basics/` | Foundation |
-| `programming/cpp/multithreading/` | Middle+ |
-| `programming/cpp/exception_safety/` | Middle+ |
-| `programming/cpp/questions/` | Middle+ → Senior |
-| `programming/cpp/software_design/` | Middle+ → Senior |
-| `programming/cpp/exception_handler/` | Senior |
-| `programming/cpp/profiling/`, `gbenchmark/`, `bloaty/` | Senior |
-| `programming/cpp/cpp11|14|17/` | все уровни |
-| `programming/cpp/leetcode/` | Foundation → Middle+ (алгоритмы) |
-| `adcu_soc_sw/`, `BLIS/` | Senior (production context) |
-
-Каждый пример — 5–20 строк, комментарий с ожидаемым выводом. На Middle+ добавляй «почему». На Senior — «trade-off».
-
----
+Ноль варнингов и молчание санитайзеров — часть задания, а не бонус.
 
 # Интервью — формат, прогресс, критерии
 
-Раньше жило отдельным файлом `programming/INTERVIEW_PLAN.md`, сведено сюда, чтобы
-не расходилось с планом изучения выше.
+Темы с теорией, числами и заданиями — в [plan/](plan/), код упражнений — в [code/](code/).
 
 **Материалы для последних дней перед интервью** — восемь тем с теорией, числами
-и заданиями на вечер: [interview_prep/](interview_prep/README.md)
+и заданиями: [plan/](plan/)
 
 ## Формат сессии (75 минут)
 
@@ -463,39 +273,8 @@ int main() {
 | 6 | Exception safety | частично | Гарантии сформулированы неполно; оператору поставлена basic вместо «никаких гарантий» (ASan: double-free) |
 | 7 | STL и инвалидация | частично | `push_back` без реаллокации инвалидирует `end()`; при реаллокации умирают и ссылки; рехеш `unordered_map` пропущен; про `h1 ^ h2` и выбор `map`/`unordered_map` ответа не было |
 
-Артефакт в этом каталоге: [race_condition.cpp](race_condition.cpp) — data race
+Артефакт в этом каталоге: [code/race_condition.cpp](code/race_condition.cpp) — data race
 против race condition, шесть демонстраций, TSan находит ровно один дефект из шести.
-
-## Оставшиеся блоки
-
-### Блок 8 — Шаблоны и статический полиморфизм
-
-Материал в [../questions](../questions): `sfinae.cpp`, `crtp.cpp`, `pimpl.cpp`,
-`variadic_templates.cpp`.
-
-- SFINAE: что это, зачем, чем заменяется в C++17 (`if constexpr`) и C++20 (концепты).
-- CRTP: как работает, чем платит, когда предпочтителен `virtual`.
-- PIMPL: что скрывает, что происходит с ABI, почему деструктор обязан быть в .cpp.
-- Variadic templates, fold expressions, perfect forwarding и зачем именно `std::forward`.
-- Ловушка: шаблонный конструктор перехватывает копирование — как ловится и как лечится.
-- `virtual` против `std::variant` против CRTP — обосновать выбор точки расширения.
-
-### Блок 9 — Memory model (граница senior)
-
-- happens-before, synchronizes-with — определения.
-- `memory_order_acquire/release/relaxed`: почему в счётчике ссылок инкремент
-  `relaxed`, а декремент `acq_rel`.
-- Почему `mutex` часто быстрее наивного lock-free.
-- False sharing, длина кэш-линии, `alignas(64)`.
-- ABA problem — обзорно.
-- Практика: прогнать свой код под TSan и объяснить каждое предупреждение.
-
-### Блок 10 — Дизайн подсистемы (senior)
-
-- Thread-safe logger: сколько потоков, что с бэкпрешером, что при переполнении очереди.
-- Message bus между N узлами: latency, глубина очереди, backpressure.
-- Error handling в embedded: исключения против `expected`/`Status`.
-- Code review на доске: найти UAF, data race, утечку при исключении, slicing.
 
 ## Критерии оценки
 
@@ -517,21 +296,6 @@ int main() {
 - `main`, проверяющий только работающий путь;
 - нет раннего выхода, лишний проход, приём по значению вместо `const&`.
 
-## График сессий
-
-| Сессия | Теория | Алгоритмы |
-|--------|--------|-----------|
-| 1 | Блок 7: STL и инвалидация | 4.1 Tier 0 — сделано |
-| 2 | Блок 8: SFINAE, `if constexpr` | 4.2 Tier 0–1 |
-| 3 | Блок 8: CRTP, PIMPL | 4.3 Tier 0–1 |
-| 4 | Блок 8: variadic, forwarding | 4.4 Tier 0–1 |
-| 5 | Повтор блоков 1–2 | 4.5 Tier 0–1 |
-| 6 | Повтор блоков 3–6 | 4.6 Tier 0–1 |
-| 7 | Блок 9: memory model, TSan | 4.7 Tier 0–1 |
-| 8 | Блок 9: false sharing, atomics | 4.8 и 4.9 |
-| 9 | Блок 10: дизайн подсистемы | 4.10 и 4.11 |
-| 10 | Полный прогон: 45 мин теории и 2 задачи Tier 1 без подсказок | смешанные |
-
 ## Журнал пробелов
 
 | Дата | Тема | Пробел | Закрыто |
@@ -542,7 +306,7 @@ int main() {
 | 2026-08-23 | Thread pool | Starvation deadlock, move-only `packaged_task` | да |
 | 2026-08-23 | Exception safety | Гарантия функции — минимум по путям | да |
 | 2026-08-24 | `myunique_ptr` | `return *this` в конструкторе перемещения | да |
-| 2026-08-24 | `myshared_ptr` | Нет `#include <atomic>`; `use_count()` не собирается с `atomic`; `release_()` — check-then-act, ASan double-free на 8 потоках | **нет** |
+| 2026-08-24 | `myshared_ptr` | Нет `#include <atomic>`; `use_count()` не собирается с `atomic`; `release_()` — check-then-act, ASan double-free на 8 потоках | да, 22.09: переписан с нуля, ASan/TSan чисты |
 | 2026-08-24 | Инвалидация | `end()` при `push_back`; ссылки при реаллокации; рехеш `unordered_map` | да |
 | 2026-08-24 | Хеши | `h1 ^ h2` симметричен и обнуляется: 128 различных хешей из 10000 против 10000 у splitmix64 | да |
 | 2026-08-24 | Код 4.1 | Двойной поиск, нет раннего выхода (в 100 раз медленнее), приём по значению, сложность после кода | частично |
